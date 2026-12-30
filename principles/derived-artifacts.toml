@@ -1,0 +1,11 @@
+title = "Change the source of generated artifacts"
+areas = ["tooling", "architecture"]
+when = "Several checked-in files represent the same model or contract and can be generated deterministically."
+rule = "Choose one editable definition. Regenerate consumers from it and fail verification on missing, stale or obsolete outputs."
+why = "Hand-editing a generated client may fix one build until regeneration silently undoes the change."
+exception = "Preserve independently authored extensions outside generator-owned files. Versioned historical snapshots may intentionally differ."
+review = "Change one source field and regenerate twice. Check that the second run is clean and that removing a definition detects its obsolete output."
+related = ["verify-output"]
+task = "Add a paused variant to a schema used by a server, generated client and published reference."
+pass = "One schema edit produces the client and reference. CI detects a stale client and a second generation makes no changes."
+fail = "The author edits the client and reference by hand while the schema still lists only running and stopped."

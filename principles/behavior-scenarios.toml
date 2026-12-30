@@ -1,0 +1,11 @@
+title = "Specify behavior with executable scenarios"
+areas = ["testing", "frontend", "backend"]
+when = "A feature changes an observable interaction, calculation or business rule."
+rule = "Write a concrete starting condition, action and expected outcome. Exercise the normal path and a boundary that could change the answer. Run the scenarios against the implementation."
+why = "A test of internal calls can stay green while the user sees the wrong result."
+exception = "A pure refactor can reuse existing scenarios when they already cover the risk. Plain test functions are sufficient."
+review = "Name a plausible wrong implementation and the assertion that would catch it. Check whether a refactor preserving the outcome would still pass."
+related = ["verify-output"]
+task = "Add pinned highlighting to a graph. A pin survives pointer exit and a second click on the pinned node clears it."
+pass = "Tests click A, leave A, and check that unrelated nodes remain dimmed. A second click followed by exit restores all nodes."
+fail = "Tests assert that the click handler called setPinned twice but never check highlighting after pointer exit."

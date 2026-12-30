@@ -1,0 +1,11 @@
+title = "Replay provider responses through the real client"
+areas = ["integration", "testing", "backend"]
+when = "An integration parses a third-party wire format and routine tests need to run offline."
+rule = "Substitute the network transport. Feed representative, sanitized responses through the production client and decoder. Make live refresh explicit and review fixture changes."
+why = "Mocking the decoded object hides mismatches in field names, pagination and optional values."
+exception = "Separate opt-in live tests are useful for discovering provider drift. Never commit credentials or personal data in captures."
+review = "Disable networking and change a required field in a fixture. Does the test reach the production decoder and detect the broken contract?"
+related = ["behavior-scenarios"]
+task = "Test a paginated catalog client in offline CI. The second page omits an optional image field."
+pass = "A fake transport serves two synthetic payloads and checks the cursor. The real client returns both items with a missing image on the second."
+fail = "A stub returns a ready-made list of item objects, bypassing page traversal and decoding."
