@@ -1,0 +1,12 @@
+title = "Explore one runtime for state, queues and projections"
+status = "exploratory"
+areas = ["backend", "workflows", "event-sourcing"]
+when = "Evaluating a runtime that coordinates durable state, queued work and derived views."
+rule = "Prototype a common recovery path. Connect committed changes to queued work and projections through durable records or a replayable stream. Define when each consumer advances its checkpoint, how it tolerates redelivery and how to rebuild a view without repeating external effects."
+why = "A crash between saving state and enqueueing work can strand an operation. Sharing recovery machinery may simplify that failure mode but can couple consumers with different scaling needs."
+exception = "Independent workers and stores can offer equivalent guarantees. One runtime is a design experiment. It does not imply one process, one database or exactly-once delivery."
+review = "Crash after the state commit and again after processing but before acknowledgement. Can pending work be recovered? Can a slow projection catch up independently without sending a second notification?"
+related = ["event-sourced-state", "service-workflow", "correlated-await"]
+task = "Prototype publication handling that updates a catalog and schedules an email."
+pass = "A durable publication record feeds independent consumers. The catalog can replay from its checkpoint. Email delivery uses a stable provider idempotency key and is excluded from rebuilds."
+fail = "The handler saves the publication, pushes an in-memory email task and updates the catalog. A crash after save loses both follow-up actions."

@@ -1,38 +1,38 @@
-# Keep HTTP concerns at the edge
+# Keep HTTP concerns out of state transitions
 
-`transport-boundary` · backend, architecture
+`transport-boundary` · backend, architecture · proposed
 
 ## Scope
 
-An HTTP endpoint invokes a use case that should also work from a job or CLI.
+An HTTP handler dispatches a domain command or query.
 
 ## Implementation
 
-Translate the request into explicit inputs in the router. Return a domain result from the service and map it to an HTTP response at the edge.
+Let the handler own transport, validation, orchestration and response mapping. Give the transition ordinary typed values and explicit dependencies. Return domain outcomes that the handler translates to HTTP.
 
 ## Reason
 
-A scheduled job should be able to invoke the same policy without fabricating a request or catching HTTP exceptions.
+A handler can coordinate substantial work while a transition remains testable without an HTTP request, framework exception or running server.
 
 ## Exceptions
 
-Health probes and transport-only endpoints need no service layer. HTTP adapters can import their framework.
+HTTP adapters and upload handlers may depend on framework types. A file named service.py may itself be an adapter. Inspect the role before treating an import as a violation.
 
 ## Review
 
-Trace one failure through both callers. Can the job call the same operation with ordinary values and handle the failure without HTTP types?
+Can a unit test exercise a rejected transition with ordinary values? Does an API test separately check the public response?
 
 ## Example task
 
-Expose an existing reservation operation to a nightly job and a POST route. Both must handle a sold-out event.
+Report a sold-out event consistently to a web client and a nightly reservation job.
 
 ## Pass
 
-Both callers pass an event ID and quantity. The route maps SoldOut to 409 and the job records a skipped item.
+Both clients call the API. Its handler loads inventory and maps the transition's SoldOut result to 409. A unit test covers rejection and an API test covers the response.
 
 ## Fail
 
-The job fabricates a web request so the service can read the quantity and raise HTTPException.
+The inventory transition reads quantity from a web request and raises HTTPException, so even its unit test needs the framework.
 
 ## Mechanical coverage
 
@@ -40,4 +40,5 @@ Flag direct Python imports of fastapi, starlette and their submodules in `servic
 
 ## Related
 
+- [Use the same service API from every client](api-entrypoint.md)
 - [Make time and generated IDs controllable](controlled-inputs.md)

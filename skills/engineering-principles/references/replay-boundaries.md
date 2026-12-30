@@ -1,6 +1,6 @@
 # Replay provider responses through the real client
 
-`replay-boundaries` · integration, testing, backend
+`replay-boundaries` · integration, testing, backend · proposed
 
 ## Scope
 

@@ -1,6 +1,6 @@
 # Make time and generated IDs controllable
 
-`controlled-inputs` · design, testing
+`controlled-inputs` · design, testing · proposed
 
 ## Scope
 

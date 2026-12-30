@@ -1,6 +1,6 @@
 # Reject invalid transitions without changing state
 
-`state-transitions` · design, backend, frontend
+`state-transitions` · design, backend, frontend · proposed
 
 ## Scope
 

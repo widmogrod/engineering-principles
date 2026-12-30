@@ -1,6 +1,6 @@
 # Specify behavior with executable scenarios
 
-`behavior-scenarios` · testing, frontend, backend
+`behavior-scenarios` · testing, frontend, backend · proposed
 
 ## Scope
 

@@ -1,0 +1,11 @@
+title = "Generate client types from backend message shapes"
+areas = ["backend", "contracts", "tooling"]
+when = "A backend owns the API and clients in other languages consume its messages."
+rule = "Select the public shapes in backend code. Generate client types for commands, queries, results, errors and exposed events from those definitions. Preserve wire tags, field names, nullability and payloads. Exercise actual serialized values in a client."
+why = "A hand-written client union can compile while rejecting the server's next variant. Deriving it from the backend makes the change visible at each consumer."
+exception = "Keep internal state and persistence fields private. A client may map a generated response to a local view model. Static types alone cannot validate untrusted input at runtime."
+review = "Add a variant in the backend, regenerate and compile the client. Can the client decode a real server payload and handle its tag? Check that a stale generated file fails verification."
+related = ["derived-artifacts", "explicit-messages", "cqrs"]
+task = "Expose a new proof rejection result from a Go service to a TypeScript UI and a CLI."
+pass = "The Go result union adds Rejected with a reason. Shape export generates the TypeScript union. Both clients consume the same serialized rejection in contract tests."
+fail = "The UI adds a handwritten rejected flag to its success type. The CLI infers rejection from text in the response."

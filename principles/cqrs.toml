@@ -1,0 +1,11 @@
+title = "Separate command intent from query data"
+areas = ["backend", "contracts"]
+when = "A service exposes operations that change state and operations that retrieve information."
+rule = "Give the service separate Command and Query entry points. Model commands as a discriminated union of named intentions with variant-specific fields. Give queries serializable, typed filters, ordering and pagination, or a tagged union for distinct read shapes. Handle every supported variant explicitly. A query never advances business state."
+why = "The caller can see the effect of an operation from its message. A query can be repeated or used to build a view without triggering a business action."
+exception = "A command can return the resulting state. CQRS alone requires neither separate databases nor event sourcing."
+review = "Trace a read twice and inspect business writes. Add a command variant and identify the exhaustive match or test that would expose a missing handler."
+related = ["aggregate-command", "event-sourced-state", "backend-shapes"]
+task = "Let users list unread alerts and acknowledge selected alerts."
+pass = "Query accepts an unread filter and cursor. Command handles AcknowledgeAlert with a required alert ID. Repeating the list leaves all alerts unread."
+fail = "Query accepts markSeen=true and acknowledges each alert as the page is fetched."

@@ -1,0 +1,11 @@
+title = "Make the service message explicit at the trust boundary"
+areas = ["backend", "contracts", "identity"]
+when = "A request crosses from a client or proxy into a service that acts for a principal."
+rule = "Define the wire payload and trusted envelope separately. Carry the operation, target, business inputs and relevant correlation data explicitly. Bind the actor to verified identity at ingress. If a proxy performs authentication or coarse access checks, define how the service verifies that context and excludes forged client values."
+why = "A business decision should be explainable from the validated message and owned state. Hidden session lookups and caller-selected privileges make that decision hard to reproduce."
+exception = "Anonymous operations can declare anonymous access. Credentials belong in the authentication mechanism and should stay out of domain events. A service can verify identity directly without a proxy."
+review = "Compare a UI request and CLI request for the same actor. Trace where each field comes from. What happens when the payload claims a different actor or the proxy is bypassed?"
+related = ["policy-placement", "backend-shapes", "correlated-await"]
+task = "Allow the CLI to request publication on behalf of the signed-in editor."
+pass = "The request names the booklet. Ingress validates the caller, constructs the actor context and rejects conflicting identity claims. The service checks that the editor may publish this booklet."
+fail = "The proxy checks that somebody signed in. The handler then trusts an admin role passed in the JSON body."

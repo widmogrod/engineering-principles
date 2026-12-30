@@ -1,6 +1,6 @@
 # Change the source of generated artifacts
 
-`derived-artifacts` · tooling, architecture
+`derived-artifacts` · tooling, architecture · proposed
 
 ## Scope
 

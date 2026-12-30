@@ -1,6 +1,6 @@
 # Verify the artifact the user receives
 
-`verify-output` · delivery, data, frontend
+`verify-output` · delivery, data, frontend · proposed
 
 ## Scope
 

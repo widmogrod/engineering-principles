@@ -2,8 +2,10 @@
 
 An opinionated catalog for coding agents and the people reviewing their work.
 Start with the [catalog and agent skill](skills/engineering-principles/SKILL.md).
-The first seven entries are proposals distilled from working code. Adopt the ones
-that fit your project. A directory name alone cannot establish design intent.
+The [backend walkthrough](skills/engineering-principles/backend.md) follows one
+CLI command through a state machine, a workflow waiting for an event and a
+query projection. Entries are proposals or explicitly marked experiments.
+Adopt the ones that fit your project. A directory name alone cannot establish design intent.
 
 ## Try a review
 
@@ -39,6 +41,10 @@ python3 catalog.py evals > /tmp/review-cases.jsonl
 python3 catalog.py score /tmp/verdicts.json
 ```
 
+Exploratory entries are discussion prompts. By default, lint, eval export and
+scoring skip them. To try them, pass `--include-experiments` to both `evals`
+and `score`. An experimental case tests the suggested design on its own terms.
+
 Give a reviewer only the JSONL, one case at a time. Ask whether the proposed
 response satisfies the scoped rule, using the review question. Collect a JSON
 object mapping every case ID to `"pass"` or `"fail"`. The scorer reports wrong
@@ -55,6 +61,7 @@ tests using the review question. Record missing evidence as unknown.
 1. Find a decision in working code and a test or counterexample that reveals
    why it matters. Separate the general decision from local tools and thresholds.
 2. Copy [an entry](principles/controlled-inputs.toml) into `principles/<stable-id>.toml`.
+   Set `status = "exploratory"` for open design questions. The default is `proposed`.
    Use areas for discovery and related IDs to link decisions across areas.
    Describe scope, rule, rationale, exception and a falsifiable review question.
    Write a fresh task and two realistic responses that differ on that decision.

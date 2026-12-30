@@ -1,0 +1,11 @@
+title = "Give each command one aggregate to change"
+areas = ["backend", "design"]
+when = "A command requests a change governed by a single consistency boundary."
+rule = "Name the target aggregate and resolve its current state. Use a state machine to decide which transitions are legal for that state and command. Commit the accepted change against the version used to decide it. Delegate changes owned by other aggregates to their own commands."
+why = "The owner of an invariant can reject a stale or illegal decision without guessing what another service has already committed."
+exception = "An aggregate may contain many entities. Changing several line items together is appropriate when one order owns the invariant. A creation command can start from absent state."
+review = "Identify the one state and version that justify the write. If two writers race, can a stale decision still commit? Which other owners does the handler mutate?"
+related = ["state-transitions", "service-workflow", "event-sourced-state"]
+task = "Let an editor change three pages in a draft booklet. Published booklets are immutable."
+pass = "ReviseBooklet targets one booklet and edits its pages together. If publication wins the version race, the command reloads and rejects the revision."
+fail = "The handler checks draft status once, then writes the pages individually even after a concurrent publish succeeds."

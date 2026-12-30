@@ -1,4 +1,5 @@
 import io
+import re
 import shutil
 import unittest
 from contextlib import redirect_stdout
@@ -49,6 +50,21 @@ class CatalogTests(unittest.TestCase):
     def test_empty_scope(self):
         with self.assertRaisesRegex(ValueError, "No matching"):
             catalog.lint(self.records, self.root)
+
+    def test_experiments_are_opt_in(self):
+        default = catalog.selected(self.records, False)
+        all_entries = catalog.selected(self.records, True)
+        self.assertIn("cqrs", default)
+        self.assertNotIn("policy-placement", default)
+        self.assertNotIn("runtime-recovery", default)
+        self.assertEqual(self.records, all_entries)
+        self.assertTrue(any(k.startswith("correlated-await/") for k in catalog.cases(default)))
+
+    def test_skill_links_resolve(self):
+        skill = catalog.ROOT / catalog.SKILL
+        for path in skill.rglob("*.md"):
+            for target in re.findall(r"\]\(([^)]+\.md)\)", path.read_text()):
+                self.assertTrue((path.parent / target).is_file(), f"{path} links to {target}")
 
     def test_scoring(self):
         dataset = catalog.cases(self.records)
