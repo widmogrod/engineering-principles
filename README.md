@@ -1,6 +1,9 @@
 # Engineering principles
 
-An opinionated catalog for coding agents and the people reviewing their work.
+Describe the feature once. This catalog gives coding agents and reviewers a shared
+set of engineering expectations they can carry from one project to the next.
+Each entry explains when a rule applies and how to verify it.
+
 Start with the [catalog and agent skill](skills/engineering-principles/SKILL.md).
 The [backend walkthrough](skills/engineering-principles/backend.md) follows one
 CLI command through a state machine, a workflow waiting for an event and a
