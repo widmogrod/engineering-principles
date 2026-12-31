@@ -130,8 +130,15 @@ def cases(records):
 
 
 def score(dataset, answers):
-    if not isinstance(answers, dict) or answers.keys() != dataset.keys():
+    if not isinstance(answers, dict):
         raise ValueError("Supply exactly one verdict per case in a JSON object keyed by ID")
+    problems = []
+    for label, ids in (("Missing", dataset.keys() - answers.keys()),
+                       ("Unexpected", answers.keys() - dataset.keys())):
+        if ids:
+            problems.append(f"{label} case IDs: {', '.join(sorted(ids))}")
+    if problems:
+        raise ValueError("\n".join(problems))
     misses = [k for k, (_, _, expected) in dataset.items() if answers[k] != expected]
     for key in misses:
         print(f"{key} expected {dataset[key][2]}")

@@ -72,8 +72,12 @@ class CatalogTests(unittest.TestCase):
         answers = {k: v[2] for k, v in dataset.items()}
         self.assertTrue(catalog.score(dataset, answers))
         self.assertFalse(catalog.score(dataset, dict.fromkeys(answers, "pass")))
-        with self.assertRaises(ValueError):
-            catalog.score(dataset, {})
+        missing = next(iter(answers))
+        answers["unknown"] = answers.pop(missing)
+        with self.assertRaises(ValueError) as error:
+            catalog.score(dataset, answers)
+        self.assertEqual(str(error.exception),
+                         f"Missing case IDs: {missing}\nUnexpected case IDs: unknown")
 
 
 if __name__ == "__main__":
