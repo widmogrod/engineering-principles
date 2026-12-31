@@ -10,6 +10,14 @@ CLI command through a state machine, a workflow waiting for an event and a
 query projection. Entries are proposals or explicitly marked experiments.
 Adopt the ones that fit your project. A directory name alone cannot establish design intent.
 
+## Keep guidance cheap to use
+
+A coding agent should reach the applicable rule quickly, with little context,
+in any harness that can read text files. Keep the entry point small and put
+examples and background in references the agent opens on demand. When changing
+how agents find guidance, try a representative task and check which rule they
+select, how many reads it takes and how much text they need.
+
 ## Try a review
 
 Consider a scheduled job that must reuse a web reservation endpoint. If the job
